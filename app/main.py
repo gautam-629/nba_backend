@@ -1,0 +1,12 @@
+from fastapi import FastAPI
+from app.core.config import settings
+from app.routes import players
+
+app = FastAPI(title=settings.APP_NAME, version=settings.VERSION)
+
+
+app.include_router(players.router, prefix="/api/players", tags=["Players"])
+
+@app.get("/")
+def root():
+    return {"message": settings.APP_NAME, "version": settings.VERSION}
