@@ -1,11 +1,12 @@
 from fastapi import FastAPI
 from app.core.config import settings
-from app.routes import players
+from app.routes import players, teams
 
 app = FastAPI(title=settings.APP_NAME, version=settings.VERSION)
 
 
 app.include_router(players.router, prefix="/api/players", tags=["Players"])
+app.include_router(teams.router, prefix="/api/teams", tags=["Teams"])
 
 @app.get("/")
 def root():
